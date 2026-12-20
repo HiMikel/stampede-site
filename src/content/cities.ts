@@ -6,6 +6,7 @@ export interface CityMarket {
   headline: string;
   lede?: string;
   description: string;
+  routeIntro?: { heading: string; paragraph: string };
   routeIdeas: string[];
   planningNotes: string[];
   nearby: string[];
@@ -81,6 +82,10 @@ export const priorityCities: CityMarket[] = [
     lede: 'Take your crew to Bricktown or stay closer to your office for a scavenger hunt built around your team.',
     description:
       'Stampede is based in Oklahoma City and builds OKC corporate scavenger hunts, company outings, and team building games with local route knowledge and polished event support.',
+    routeIntro: {
+      heading: 'Where should we start in OKC?',
+      paragraph: 'Pick a spot for your crew to meet, and we’ll see what clues are within a stone’s throw.',
+    },
     routeIdeas: ['Downtown and Bricktown routes', 'Arts district photo challenges', 'Custom missions near your office, hotel, or meeting venue'],
     planningNotes: ['Local route planning from our Oklahoma City home base', 'Great for OKC employers, visiting teams, conferences, and employee appreciation events', 'Works for teams based in OKC, Edmond, Norman, Moore, and nearby suburbs'],
     nearby: ['Edmond', 'Norman', 'Moore', 'Yukon'],

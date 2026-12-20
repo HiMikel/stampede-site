@@ -16,6 +16,10 @@ interface Props {
 }
 
 const { city } = Astro.props;
+const routeIntro = city.routeIntro ?? {
+  heading: 'A local route, not a generic template.',
+  paragraph: 'We start with your meeting place, timing, team size, and finish line. Then we build a route that gives your group enough structure to stay together and enough surprise to make the day feel alive.',
+};
 const cityLabel = `${city.name}, ${city.state}`;
 const title = `${cityLabel} team building scavenger hunts`;
 const description = `${city.description} Plan a city-wide Stampede for teams of 10 to 200+ in ${cityLabel}.`;
@@ -91,8 +95,8 @@ const structuredData = [
   <section class="band" aria-labelledby="route-title">
     <div class="wrap split">
       <div class="section-head">
-        <h2 id="route-title">A local route, not a generic template.</h2>
-        <p>We start with your meeting place, timing, team size, and finish line. Then we build a route that gives your group enough structure to stay together and enough surprise to make the day feel alive.</p>
+        <h2 id="route-title">{routeIntro.heading}</h2>
+        <p>{routeIntro.paragraph}</p>
       </div>
       <div class="route-card">
         <h3>Route ideas in {city.name}</h3>
