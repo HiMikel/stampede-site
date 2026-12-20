@@ -1,5 +1,5 @@
 ---
-// Footer: the gold-and-green Safari Warrior coin beside Stampede, and "See you out there."
+// Footer: the gold-and-green Safari Warrior coin beside Stampede, and "See you on the hunt."
 import RecapInvitation from '@/components/RecapInvitation.astro';
 import { contact } from '@/content/contact';
 
@@ -12,13 +12,13 @@ const year = new Date().getFullYear();
 const microprint = 'STAMPEDESCAVENGERHUNT'.repeat(32);
 ---
 <footer class="site-foot leather" id="site-footer">
-  <div class="wrap"><h2 class="footer-goodbye">See you out there.</h2></div>
+  <div class="wrap"><h2 class="footer-goodbye">See you on the hunt.</h2></div>
   <div class="wrap foot-in">
     <div class="footer-brand-group">
       <a class="footer-coin" href={home ? '#top' : '/'} aria-label={home ? 'Stampede, back to top' : 'Stampede, home'}><img src="/img/safari-warrior-coin.webp" width="112" height="112" alt="Gold-and-green Safari Warrior coin" loading="lazy" /></a>
       <div>
         <a class="wordmark foot-wordmark" href={home ? '#top' : '/'}>Stampede<small class="header-brand-tag">Team building</small></a>
-        <p class="foot-line">Team scavenger hunts in your own city.</p>
+        <p class="foot-line">Team-building scavenger hunts in your own city.</p>
         <p class="foot-contact"><a href={contact.phoneHref}>{contact.phone}</a><a href={`mailto:${contact.email}`}>{contact.email}</a></p>
       </div>
     </div>
