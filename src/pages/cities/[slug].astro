@@ -70,7 +70,7 @@ const structuredData = [
       <div class="page-hero-grid">
         <div>
           <h1 class="page-title" id="city-title">{city.headline}</h1>
-          <p class="page-lede">{city.description}</p>
+          <p class="page-lede">{city.lede ?? city.description}</p>
           <div class="page-actions">
             <a class="btn btn-gold btn-lg" href={planHref}>Plan a hunt in {city.name}</a>
           </div>

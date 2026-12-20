@@ -4,6 +4,7 @@ export interface CityMarket {
   state: string;
   region: string;
   headline: string;
+  lede?: string;
   description: string;
   routeIdeas: string[];
   planningNotes: string[];
@@ -76,7 +77,8 @@ export const priorityCities: CityMarket[] = [
     name: 'Oklahoma City',
     state: 'OK',
     region: 'Central Oklahoma',
-    headline: 'Oklahoma City team building from the home base of Stampede.',
+    headline: 'Oklahoma City team building, on a hunt.',
+    lede: 'Take your crew to Bricktown or stay closer to your office for a scavenger hunt built around your team.',
     description:
       'Stampede is based in Oklahoma City and builds OKC corporate scavenger hunts, company outings, and team building games with local route knowledge and polished event support.',
     routeIdeas: ['Downtown and Bricktown routes', 'Arts district photo challenges', 'Custom missions near your office, hotel, or meeting venue'],
