@@ -1,6 +1,7 @@
 ---
 import Base from '@/layouts/Base.astro';
 import Icon from '@/components/Icon.astro';
+import IndoorHuntTimer from '@/components/IndoorHuntTimer.astro';
 
 const okcHref = '/cities/oklahoma-city/';
 const quoteHref = '/plan/?city=Oklahoma+City%2C+OK';
@@ -88,11 +89,7 @@ const schedule = [
           <h2 id="indoor-title">Bored? Try a 10-minute team-building exercise.</h2>
           <p>Find something everyone walked past and turn it into your team’s album cover. Use one phone and whatever’s in the room.</p>
         </div>
-        <ol class="indoor-steps" role="list" aria-label="Indoor photo hunt schedule">
-          <li><span>1 min</span><strong>Pick the object.</strong></li>
-          <li><span>5 min</span><strong>Shoot the cover.</strong></li>
-          <li><span>4 min</span><strong>Show it off.</strong></li>
-        </ol>
+        <IndoorHuntTimer />
       </div>
     </section>
 
@@ -318,36 +315,6 @@ const schedule = [
   .indoor-grid p {
     max-width: 35rem;
     margin-top: 12px;
-  }
-
-  .indoor-steps {
-    padding: 5px 18px;
-    list-style: none;
-    color: var(--paper);
-    background: var(--teal-deep);
-    border-radius: var(--r-sq);
-  }
-
-  .indoor-steps li {
-    display: grid;
-    grid-template-columns: 4.5rem 1fr;
-    align-items: baseline;
-    gap: 10px;
-    padding: 11px 3px;
-  }
-
-  .indoor-steps li + li {
-    border-top: 1px dashed #ffffff55;
-  }
-
-  .indoor-steps span {
-    color: var(--gold);
-    font: 900 23px/1.1 var(--display);
-    white-space: nowrap;
-  }
-
-  .indoor-steps strong {
-    font: 900 clamp(18px, 2vw, 24px)/1.1 var(--display);
   }
 
   @media (max-width: 900px) {
