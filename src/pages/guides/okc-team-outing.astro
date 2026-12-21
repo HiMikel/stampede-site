@@ -1,85 +1,446 @@
 ---
 import Base from '@/layouts/Base.astro';
+import Icon from '@/components/Icon.astro';
 
-const okcHref = 'https://stampede.quest/cities/oklahoma-city/';
-const quoteHref = 'https://stampede.quest/plan/?city=Oklahoma+City%2C+OK';
-const hero = '/img/og-team-in-action.jpg';
+const okcHref = '/cities/oklahoma-city/';
+const quoteHref = '/plan/?city=Oklahoma+City%2C+OK';
+
+const schedule = [
+  { time: '4:00', datetime: '16:00', title: 'Team up', note: 'Show everyone where to meet back.', icon: 'flag' },
+  { time: '4:10', datetime: '16:10', title: 'Head out', note: 'Shoot a photo, write a clue, film a scene.', icon: 'compass' },
+  { time: '4:40', datetime: '16:40', title: 'Turn back', note: 'Head for the finish door.', icon: 'pin' },
+  { time: '4:55', datetime: '16:55', title: 'Show the shots', note: 'Share one favorite from each team.', icon: 'scoreboard' },
+  { time: '5:05', datetime: '17:05', title: 'Pick a winner', note: 'Vote for the most inventive photo.', icon: 'trophy' },
+  { time: '5:15', datetime: '17:15', title: 'Off to dinner', note: 'Meet at the door you picked.', icon: 'flag' },
+] as const;
 ---
 
 <Base
   title="How to Plan an OKC Team Outing | Stampede"
-  description="Plan an Oklahoma City team outing with a 75-minute scavenger hunt schedule, Bricktown and Scissortail Park route ideas, and a 10-minute indoor photo challenge."
-  ogImage={hero}
+  description="A 75-minute Oklahoma City team outing, two scavenger hunt routes, and a 10-minute indoor photo challenge you can play anywhere."
 >
   <article>
-    <header class="page-hero paper city-hero">
-      <div class="wrap page-hero-grid">
+    <header class="outing-hero paper">
+      <div class="wrap outing-hero-grid">
         <div>
-          <h1 class="page-title">How to plan an Oklahoma City team outing around a scavenger hunt</h1>
-          <p class="page-lede">The last meeting ends at 4. Dinner starts at 5:15. You have 24 coworkers, some of whom have only ever met on video, and 75 minutes to get everybody back to the same door. Here’s a plan for an OKC scavenger hunt that fits between the two.</p>
-          <div class="page-actions">
+          <h1>Plan an Oklahoma City team outing.</h1>
+          <p>Meeting ends at 4. Dinner starts at 5:15. Squeeze a scavenger hunt in between.</p>
+          <div class="outing-actions">
             <a class="btn btn-gold" href={quoteHref}>Request an OKC hunt quote</a>
+            <a class="outing-jump" href="#indoor-hunt">Try the 10-minute indoor hunt ↓</a>
           </div>
         </div>
-        <img class="outing-photo" src={hero} width="1200" height="630" alt="A Stampede player films teammates taking on an outdoor challenge." />
+        <img
+          src="/img/team-in-action-900.webp"
+          srcset="/img/team-in-action-900.webp 900w, /img/team-in-action.webp 1600w"
+          sizes="(min-width: 780px) 54vw, 92vw"
+          width="900"
+          height="600"
+          alt="A Stampede player films a teammate taking a golf shot as the group watches."
+          fetchpriority="high"
+        />
       </div>
     </header>
 
-    <div class="wrap band guide-copy">
-      <div class="prose">
-        <h2>Pick a starting point close to the finish</h2>
-        <p>Choose the exact door where everyone will regroup. Take a photo of it and share it at the start. “Meet at the hotel” could send half the group to the lobby and the other half to the ballroom.</p>
-        <p><strong>Dinner in Bricktown?</strong> Scout one short stretch of the canal near your reservation. Try a perspective photo where a teammate holds a hand close to the lens and makes a distant bridge look like it’s balancing on their palm. Have someone else write a six-word caption for the shot. <a href="https://www.visitokc.com/districts/bricktown/">Visit OKC’s Bricktown guide</a></p>
-        <p><strong>Meeting at the OKC Convention Center?</strong> Scout a short loop in Scissortail Park next door. Have each team use three everyday objects to recreate the shape of the skyline in a photo. Give teams enough room to stop without blocking the path. <a href="https://okcconventioncenter.com/attend/directions-parking/">Convention Center directions</a></p>
-
-        <h2>Give 24 people a 75-minute plan</h2>
-        <p>Make six teams of four and mix people from different departments. Give each team one phone and four jobs. The scout picks the spot, the director sets up the photo, the photographer takes it, and the timekeeper calls the return. Switch jobs after each challenge.</p>
-        <p>Send teams three prompts. Take one perspective photo, write one six-word clue about a detail someone else can find, and film a 10-second silent scene that captures the place.</p>
-
-        <table class="outing-schedule">
-          <caption>Sample schedule for a 4 p.m. start</caption>
-          <thead>
-            <tr><th scope="col">Time</th><th scope="col">What the group does</th></tr>
-          </thead>
-          <tbody>
-            <tr><th scope="row"><time datetime="16:00">4:00</time></th><td>Show everyone the finish door, split up, and explain the first clue.</td></tr>
-            <tr><th scope="row"><time datetime="16:10">4:10</time></th><td>Start three short challenges. Send teams to different prompts so they can spread out.</td></tr>
-            <tr><th scope="row"><time datetime="16:40">4:40</time></th><td>Stop the hunt and head back, even if a team has one shot left.</td></tr>
-            <tr><th scope="row"><time datetime="16:55">4:55</time></th><td>Share one favorite entry from each team and vote on the most inventive photo.</td></tr>
-            <tr><th scope="row"><time datetime="17:05">5:05</time></th><td>Announce the winner and leave ten minutes for the dinner handoff.</td></tr>
-            <tr><th scope="row"><time datetime="17:15">5:15</time></th><td>Meet the dinner organizer at the agreed door.</td></tr>
-          </tbody>
-        </table>
-
-        <p>Walk the route before inviting everyone. Time the return from the farthest point at a comfortable group pace. Check crossings, steps, seating, venue rules, and any event closures. Shorten the route if there’s no cushion in that return window.</p>
-
-        <h2>Try an indoor photo hunt in about 10 minutes</h2>
-        <p>If the weather changes or the meeting runs long, give teams one prompt on a phone. “Find something everyone walked past and turn it into the cover of your team’s imaginary album.” Allow a minute to explain the prompt, five minutes to take one photo, and four minutes to share the funniest covers. The challenge works with objects in the room, so teammates can direct or write the caption without posing.</p>
+    <section class="outing-schedule leather" aria-labelledby="schedule-title">
+      <div class="wrap">
+        <h2 id="schedule-title">75 minutes, from first clue to dinner.</h2>
+        <p class="schedule-note">Sample afternoon for 24 people. Six teams of four, one phone per team.</p>
+        <ol class="schedule-stops" role="list">
+          {schedule.map((stop) => (
+            <li>
+              <Icon name={stop.icon} />
+              <time datetime={stop.datetime}>{stop.time}<span class="vh"> p.m.</span></time>
+              <h3>{stop.title}</h3>
+              <p>{stop.note}</p>
+            </li>
+          ))}
+        </ol>
       </div>
+    </section>
 
-      <aside class="paper leather-card outing-quote" aria-labelledby="quote-title">
-        <h2 id="quote-title">Planning a group outing in the OKC metro?</h2>
-        <p>Tell Stampede where your team is meeting, how many people are coming, and when you need everyone back.</p>
-        <div class="page-actions">
-          <a class="btn btn-gold" href={quoteHref}>Request an OKC hunt quote</a>
-          <a class="btn btn-quiet" href={okcHref}>Explore Stampede’s Oklahoma City team-building scavenger hunts</a>
+    <section class="wrap outing-routes" aria-labelledby="routes-title">
+      <h2 id="routes-title">Where should we start in OKC?</h2>
+      <div class="route-grid">
+        <figure class="outing-route-card">
+          <img src="/img/guides/okc/bricktown-canal.webp" width="1120" height="747" alt="Brick buildings and footpaths lining the Bricktown Canal." loading="lazy" decoding="async" />
+          <figcaption>
+            <h3>Bricktown Canal</h3>
+            <p>Pick a stretch near dinner. Take a photo that makes a bridge look like it’s balancing on someone’s palm.</p>
+            <small><a href="https://commons.wikimedia.org/wiki/File:Bricktown_Canal.jpg">Kool Cats Photography</a> · <a href="https://creativecommons.org/licenses/by/2.0/">CC BY 2.0</a> · cropped</small>
+          </figcaption>
+        </figure>
+        <figure class="outing-route-card">
+          <img src="/img/guides/okc/scissortail-park.webp" width="1120" height="840" alt="A path through Scissortail Park with the Oklahoma City skyline behind it." loading="lazy" decoding="async" />
+          <figcaption>
+            <h3>Scissortail Park</h3>
+            <p>Meeting at the Convention Center? Take a short park loop. Recreate the skyline with three everyday objects.</p>
+            <small><a href="https://commons.wikimedia.org/wiki/File:Scissortail_Park.webp">Kervonov</a> · <a href="https://creativecommons.org/licenses/by-sa/4.0/">CC BY-SA 4.0</a> · cropped</small>
+          </figcaption>
+        </figure>
+      </div>
+      <p class="route-tip"><Icon name="pin" /><span><strong>Pick the finish door first.</strong> Walk the route, check crossings and venue rules, and time the walk back.</span></p>
+    </section>
+
+    <section id="indoor-hunt" class="outing-indoor paper" aria-labelledby="indoor-title">
+      <div class="wrap indoor-grid">
+        <div>
+          <h2 id="indoor-title">Bored? Try a 10-minute team-building exercise.</h2>
+          <p>Find something everyone walked past and turn it into your team’s album cover. Use one phone and whatever’s in the room.</p>
         </div>
-      </aside>
-    </div>
+        <ol class="indoor-steps" role="list" aria-label="Indoor photo hunt schedule">
+          <li><span>1 min</span><strong>Pick the object.</strong></li>
+          <li><span>5 min</span><strong>Shoot the cover.</strong></li>
+          <li><span>4 min</span><strong>Show it off.</strong></li>
+        </ol>
+      </div>
+    </section>
+
+    <aside class="wrap outing-quote" aria-labelledby="quote-title">
+      <h2 id="quote-title">Want us to run the hunt?</h2>
+      <div class="outing-actions">
+        <a class="btn btn-gold" href={quoteHref}>Request an OKC hunt quote</a>
+        <a class="outing-jump" href={okcHref}>Explore Oklahoma City hunts</a>
+      </div>
+    </aside>
   </article>
 </Base>
 
 <style>
-  .outing-photo{display:block;width:100%;height:auto;border-radius:var(--r-sq)}
-  .guide-copy{max-width:820px}
-  .guide-copy .prose{max-width:none}
-  .outing-schedule{width:100%;margin:1.55rem 0 1.4rem;border-collapse:collapse;background:var(--paper);font-size:.94em;line-height:1.5}
-  .outing-schedule caption{text-align:left;font:900 1.2rem/1.3 var(--display);padding:.75rem 0;color:var(--teal-deep)}
-  .outing-schedule th,.outing-schedule td{text-align:left;vertical-align:top;padding:.65rem .85rem;border-bottom:1px solid var(--line)}
-  .outing-schedule th:first-child{white-space:nowrap}
-  .outing-schedule thead{background:var(--paper-2)}
-  .outing-quote{margin-top:clamp(32px,5vw,56px)}
-  .outing-quote h2{font-size:clamp(27px,3.5vw,42px);line-height:1.1;margin-bottom:.65rem}
-  .outing-quote p{max-width:33rem}
-  @media(max-width:480px){.outing-schedule th,.outing-schedule td{padding:.65rem}.page-actions{align-items:flex-start}}
+  .outing-hero {
+    padding-block: clamp(28px, 5.5vw, 68px);
+  }
+
+  .outing-hero-grid {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) minmax(0, 1.22fr);
+    align-items: center;
+    gap: clamp(26px, 4.4vw, 62px);
+  }
+
+  .outing-hero h1 {
+    font-size: clamp(42px, 6vw, 83px);
+    letter-spacing: -.038em;
+    line-height: .98;
+    text-wrap: initial;
+  }
+
+  .outing-hero p {
+    max-width: 26rem;
+    margin-top: 18px;
+    font-size: clamp(17px, 1.8vw, 21px);
+  }
+
+  .outing-hero img {
+    width: 100%;
+    aspect-ratio: 3 / 2;
+    object-fit: cover;
+    border: 4px solid var(--print);
+    border-radius: var(--r-sq);
+    box-shadow: 0 15px 26px -21px var(--teal-deep);
+  }
+
+  .outing-actions {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 12px 18px;
+    margin-top: 20px;
+  }
+
+  .outing-jump {
+    display: inline-flex;
+    align-items: center;
+    min-height: 44px;
+    font: 900 16px/1.2 var(--display);
+    text-underline-offset: .22em;
+  }
+
+  .outing-schedule,
+  .outing-routes,
+  .outing-indoor,
+  .outing-quote {
+    padding-block: clamp(36px, 6vw, 72px);
+  }
+
+  h2 {
+    font-size: clamp(31px, 4.4vw, 56px);
+    line-height: 1.04;
+    letter-spacing: -.026em;
+  }
+
+  .outing-schedule h2 {
+    color: #fff;
+  }
+
+  .schedule-note {
+    margin-top: 10px;
+    color: var(--paper);
+  }
+
+  .schedule-stops {
+    display: grid;
+    grid-template-columns: repeat(6, minmax(0, 1fr));
+    margin-top: 23px;
+    padding: 8px;
+    list-style: none;
+    color: var(--ink);
+    background: var(--print);
+    border-radius: var(--r-sq);
+  }
+
+  .schedule-stops li {
+    position: relative;
+    display: grid;
+    align-content: start;
+    grid-template-columns: minmax(0, 1fr);
+    padding: clamp(10px, 1.45vw, 19px);
+  }
+
+  .schedule-stops li + li {
+    border-inline-start: 1px dashed var(--line);
+  }
+
+  .schedule-stops li::before {
+    position: absolute;
+    inset: 41px 0 auto;
+    height: 2px;
+    background: var(--gold);
+    content: "";
+  }
+
+  .schedule-stops li:first-child::before {
+    left: 25px;
+  }
+
+  .schedule-stops li:last-child::before {
+    right: auto;
+    width: 25px;
+  }
+
+  .schedule-stops :global([data-icon]) {
+    z-index: 1;
+    width: 36px;
+    height: 36px;
+    align-self: start;
+    margin-top: calc(23px - clamp(10px, 1.45vw, 19px));
+    margin-bottom: 13px;
+    color: var(--teal-deep);
+    background: var(--gold);
+    border-radius: 50%;
+    font-size: 20px;
+  }
+
+  .schedule-stops time {
+    color: var(--teal-deep);
+    font: 900 clamp(28px, 3.3vw, 42px)/1 var(--display);
+    font-variant-numeric: tabular-nums;
+  }
+
+  .schedule-stops h3 {
+    margin-top: 8px;
+    font-size: clamp(17px, 1.65vw, 23px);
+    line-height: 1.08;
+    text-wrap: initial;
+  }
+
+  .schedule-stops p {
+    margin-top: 5px;
+    color: var(--ink-2);
+    font-size: 14px;
+    line-height: 1.4;
+  }
+
+  .route-grid {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: clamp(16px, 3vw, 34px);
+    margin-top: 20px;
+  }
+
+  .outing-route-card {
+    overflow: hidden;
+    margin: 0;
+    border: 1px solid var(--line);
+    border-radius: var(--r-sq);
+    background: var(--paper);
+  }
+
+  .outing-route-card img {
+    width: 100%;
+    aspect-ratio: 16 / 9;
+    object-fit: cover;
+    object-position: center 72%;
+  }
+
+  .outing-route-card figcaption {
+    padding: clamp(15px, 2.2vw, 26px);
+  }
+
+  .outing-route-card h3 {
+    font-size: clamp(25px, 3.3vw, 37px);
+    line-height: 1;
+  }
+
+  .outing-route-card p {
+    margin-top: 8px;
+  }
+
+  .outing-route-card small {
+    display: block;
+    margin-top: 10px;
+    color: var(--ink-2);
+    font-size: .76rem;
+  }
+
+  .route-tip {
+    display: flex;
+    align-items: flex-start;
+    gap: 8px;
+    margin-top: 17px;
+    color: var(--ink-2);
+    font-size: .95rem;
+  }
+
+  .route-tip :global([data-icon]) {
+    margin-top: 4px;
+    color: var(--teal);
+    font-size: 20px;
+  }
+
+  .indoor-grid {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) minmax(0, .86fr);
+    align-items: center;
+    gap: clamp(20px, 5vw, 72px);
+  }
+
+  .indoor-grid p {
+    max-width: 35rem;
+    margin-top: 12px;
+  }
+
+  .indoor-steps {
+    padding: 5px 18px;
+    list-style: none;
+    color: var(--paper);
+    background: var(--teal-deep);
+    border-radius: var(--r-sq);
+  }
+
+  .indoor-steps li {
+    display: grid;
+    grid-template-columns: 4.5rem 1fr;
+    align-items: baseline;
+    gap: 10px;
+    padding: 11px 3px;
+  }
+
+  .indoor-steps li + li {
+    border-top: 1px dashed #ffffff55;
+  }
+
+  .indoor-steps span {
+    color: var(--gold);
+    font: 900 23px/1.1 var(--display);
+    white-space: nowrap;
+  }
+
+  .indoor-steps strong {
+    font: 900 clamp(18px, 2vw, 24px)/1.1 var(--display);
+  }
+
+  @media (max-width: 900px) {
+    .schedule-stops {
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+    }
+
+    .schedule-stops li:nth-child(4) {
+      border-inline-start: 0;
+    }
+
+    .schedule-stops li:nth-child(n + 4) {
+      border-block-start: 1px dashed var(--line);
+    }
+
+    .schedule-stops li:nth-child(3)::before {
+      right: auto;
+      width: 25px;
+    }
+
+    .schedule-stops li:nth-child(4)::before {
+      left: 25px;
+    }
+  }
+
+  @media (max-width: 779px) {
+    .outing-hero-grid,
+    .indoor-grid {
+      grid-template-columns: minmax(0, 1fr);
+    }
+
+    .outing-hero h1 {
+      max-width: 15ch;
+    }
+
+    .outing-hero img {
+      aspect-ratio: 16 / 9;
+    }
+  }
+
+  @media (max-width: 560px) {
+    .route-grid {
+      grid-template-columns: minmax(0, 1fr);
+    }
+
+    .schedule-stops {
+      grid-template-columns: minmax(0, 1fr);
+    }
+
+    .schedule-stops li {
+      grid-template-columns: 2.1rem 3.6rem minmax(0, 1fr);
+      align-items: center;
+      gap: 2px 9px;
+      padding: 9px 5px;
+    }
+
+    .schedule-stops li + li,
+    .schedule-stops li:nth-child(n + 4) {
+      border: 0;
+    }
+
+    .schedule-stops li:nth-child(n)::before {
+      inset: 0 auto 0 21px;
+      width: 2px;
+      height: auto;
+    }
+
+    .schedule-stops li:first-child::before {
+      top: 20px;
+    }
+
+    .schedule-stops li:last-child::before {
+      bottom: calc(100% - 20px);
+    }
+
+    .schedule-stops :global([data-icon]) {
+      width: 34px;
+      height: 34px;
+      grid-row: span 2;
+      margin: 0;
+      font-size: 18px;
+    }
+
+    .schedule-stops time {
+      grid-row: span 2;
+      align-self: start;
+      margin-top: 2px;
+      font-size: 25px;
+    }
+
+    .schedule-stops h3,
+    .schedule-stops p {
+      margin: 0;
+    }
+  }
 </style>
