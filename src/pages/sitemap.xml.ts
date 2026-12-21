@@ -2,7 +2,7 @@ import { priorityCities } from '@/content/cities';
 
 const site = 'https://stampede.quest';
 
-const staticPaths = ['/', '/cities/', '/privacy/', '/terms/', '/support/'];
+const staticPaths = ['/', '/cities/', '/privacy/', '/terms/', '/support/', '/guides/okc-team-outing/'];
 const cityPaths = priorityCities.map((city) => `/cities/${city.slug}/`);
 
 function url(path: string) {
