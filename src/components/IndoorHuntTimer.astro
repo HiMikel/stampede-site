@@ -1,0 +1,228 @@
+---
+const stages = [
+  { minutes: 1, title: 'Pick the object.', cue: 'Find something everyone walked past.' },
+  { minutes: 5, title: 'Shoot the cover.', cue: 'Take one photo with your phone’s camera, then come back here.' },
+  { minutes: 4, title: 'Show it off.', cue: 'Show the group your photo and give the album a name.' },
+];
+const totalMinutes = stages.reduce((total, stage) => total + stage.minutes, 0);
+---
+
+<indoor-hunt-timer class="hunt-timer">
+  <div class="hunt-clock" data-runner hidden>
+    <div class="hunt-clock-header">
+      <div class="hunt-clock-readout">
+        <span class="hunt-clock-label" id="hunt-clock-label">Time left</span>
+        <span class="hunt-clock-time" role="timer" aria-labelledby="hunt-clock-label" tabindex="-1" data-time>{totalMinutes}:00</span>
+      </div>
+      <div class="hunt-clock-controls">
+        <button type="button" class="btn btn-gold" data-start>Start hunt</button>
+        <button type="button" class="btn hunt-reset" data-reset hidden>Reset timer</button>
+      </div>
+    </div>
+    <p class="hunt-clock-status" role="status" data-status>One phone. One photo. Ready?</p>
+  </div>
+  <ol class="hunt-stages" role="list" aria-label="Indoor photo hunt schedule">
+    {stages.map(({ minutes, title, cue }) => (
+      <li data-stage-seconds={minutes * 60} data-cue={cue}>
+        <span>{minutes} min</span><strong>{title}</strong>
+      </li>
+    ))}
+  </ol>
+</indoor-hunt-timer>
+
+<script>
+  const storageKey = 'stampede.indoor-hunt.ends-at';
+
+  class IndoorHuntTimer extends HTMLElement {
+    connectedCallback() {
+      const runner = this.querySelector<HTMLElement>('[data-runner]');
+      const clock = this.querySelector<HTMLElement>('[data-time]');
+      const start = this.querySelector<HTMLButtonElement>('[data-start]');
+      const reset = this.querySelector<HTMLButtonElement>('[data-reset]');
+      const status = this.querySelector<HTMLElement>('[data-status]');
+      if (!runner || !clock || !start || !reset || !status) return;
+
+      let totalSeconds = 0;
+      const stages = [...this.querySelectorAll<HTMLElement>('[data-stage-seconds]')].map((element) => {
+        totalSeconds += Number(element.dataset.stageSeconds);
+        return { element, endsAfter: totalSeconds, cue: element.dataset.cue ?? '' };
+      });
+
+      const readyMessage = status.textContent ?? '';
+      const cleanup = new AbortController();
+      this.cleanup = cleanup;
+      const { signal } = cleanup;
+
+      let endsAt = 0;
+      let updateId: number | undefined;
+      try {
+        endsAt = Number(sessionStorage.getItem(storageKey)) || 0;
+      } catch {
+        // Timing also works when browser storage is unavailable.
+      }
+
+      function saveDeadline(value: number) {
+        endsAt = value;
+        try {
+          if (value) sessionStorage.setItem(storageKey, String(value));
+          else sessionStorage.removeItem(storageKey);
+        } catch {
+          // The current page still has the deadline in memory.
+        }
+      }
+
+      const update = () => {
+        window.clearTimeout(updateId);
+        const remainingMs = endsAt ? Math.max(0, endsAt - Date.now()) : totalSeconds * 1000;
+        const remaining = Math.ceil(remainingMs / 1000);
+        const running = endsAt > 0 && remaining > 0;
+        const finished = endsAt > 0 && !running;
+        const stage = running
+          ? stages.find(({ endsAfter }) => totalSeconds - remaining < endsAfter)
+          : undefined;
+
+        clock.textContent = `${Math.floor(remaining / 60)}:${String(remaining % 60).padStart(2, '0')}`;
+        const resetHadFocus = document.activeElement === reset;
+        start.hidden = running;
+        start.textContent = finished ? 'Play again' : 'Start hunt';
+        reset.hidden = !running;
+        if (finished && resetHadFocus) start.focus();
+
+        const message = finished ? 'Time’s up! That’s a wrap.' : stage?.cue ?? readyMessage;
+        if (status.textContent !== message) status.textContent = message;
+        for (const item of stages) {
+          if (item === stage) item.element.setAttribute('aria-current', 'step');
+          else item.element.removeAttribute('aria-current');
+        }
+
+        // The deadline stays fixed when the phone switches to its camera or locks.
+        if (running && !document.hidden) {
+          updateId = window.setTimeout(update, remainingMs - (remaining - 1) * 1000);
+        }
+      };
+
+      start.addEventListener('click', () => {
+        saveDeadline(Date.now() + totalSeconds * 1000);
+        update();
+        clock.focus({ preventScroll: true });
+      }, { signal });
+
+      reset.addEventListener('click', () => {
+        saveDeadline(0);
+        update();
+        start.focus({ preventScroll: true });
+      }, { signal });
+
+      document.addEventListener('visibilitychange', update, { signal });
+      window.addEventListener('pageshow', update, { signal });
+      signal.addEventListener('abort', () => window.clearTimeout(updateId), { once: true });
+
+      update();
+      runner.hidden = false;
+    }
+
+    private cleanup?: AbortController;
+
+    disconnectedCallback() {
+      this.cleanup?.abort();
+    }
+  }
+
+  customElements.define('indoor-hunt-timer', IndoorHuntTimer);
+</script>
+
+<style>
+  .hunt-timer {
+    display: block;
+    padding: clamp(14px, 2.4vw, 25px);
+    color: var(--paper);
+    background: var(--teal-deep);
+    border-radius: var(--r-sq);
+  }
+
+  .hunt-clock {
+    margin-bottom: 12px;
+  }
+
+  .hunt-clock-header {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: end;
+    justify-content: space-between;
+    gap: 12px 15px;
+  }
+
+  .hunt-clock-readout {
+    display: grid;
+    gap: 3px;
+  }
+
+  .hunt-clock-label {
+    font-size: .88rem;
+  }
+
+  .hunt-clock-time {
+    color: var(--gold);
+    font: 900 clamp(46px, 6.8vw, 80px)/.95 var(--display);
+    font-variant-numeric: tabular-nums;
+  }
+
+  .hunt-clock-controls {
+    display: flex;
+    align-items: center;
+  }
+
+  .hunt-reset {
+    color: var(--paper);
+    border: 1px solid #ffffff65;
+  }
+
+  .hunt-timer :focus-visible {
+    outline-color: var(--gold);
+  }
+
+  .hunt-clock-status {
+    min-block-size: 2.75em;
+    margin-top: 12px;
+    font-size: .94rem;
+    line-height: 1.4;
+  }
+
+  .hunt-stages {
+    list-style: none;
+  }
+
+  .hunt-stages li {
+    display: grid;
+    grid-template-columns: 4.1rem 1fr;
+    align-items: baseline;
+    gap: 8px;
+    padding: 10px 8px;
+    border-top: 1px dashed #ffffff55;
+  }
+
+  .hunt-stages li[aria-current="step"] {
+    color: var(--teal-deep);
+    background: var(--gold);
+    border-color: transparent;
+    border-radius: 8px;
+  }
+
+  .hunt-stages li[aria-current="step"] + li {
+    border-color: transparent;
+  }
+
+  .hunt-stages span {
+    color: var(--gold);
+    font: 900 21px/1.1 var(--display);
+    white-space: nowrap;
+  }
+
+  .hunt-stages [aria-current="step"] span {
+    color: inherit;
+  }
+
+  .hunt-stages strong {
+    font: 900 clamp(17px, 2vw, 22px)/1.1 var(--display);
+  }
+</style>
