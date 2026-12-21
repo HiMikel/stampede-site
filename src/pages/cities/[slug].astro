@@ -96,7 +96,11 @@ const structuredData = [
     <div class="wrap split">
       <div class="section-head">
         <h2 id="route-title">{routeIntro.heading}</h2>
-        <p>{routeIntro.paragraph}</p>
+        <p>{routeIntro.paragraph}</p>{city.slug === 'oklahoma-city' && (
+          <div class="page-actions">
+            <a class="btn btn-quiet" href="/guides/okc-team-outing/">Read the OKC team outing guide</a>
+          </div>
+        )}
       </div>
       <div class="route-card">
         <h3>Route ideas in {city.name}</h3>
